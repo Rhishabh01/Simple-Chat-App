@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Realtime Chat</title>
+    <!-- CSS for styling the app -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Username Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <h2>Welcome to Chat</h2>
+            <p>Please enter a username to continue</p>
+            <form id="login-form">
+                <input type="text" id="username-input" placeholder="Enter username..." required minlength="3" maxlength="20" autocomplete="off">
+                <button type="submit">Join Chat <i class="fas fa-arrow-right"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Chat Application Container -->
+    <div id="chat-app" class="app-container hidden">
+        <!-- Header area with title, online count, and theme toggle -->
+        <header class="app-header">
+            <div class="header-info">
+                <h1><i class="fas fa-comment-dots"></i> Real time chat app</h1>
+                <span id="online-count" class="online-status"><span class="dot"></span> <span id="count-number">1</span> online</span>
+            </div>
+
+        </header>
+
+        <!-- Scrollable Messages Area -->
+        <main class="chat-main" id="chat-messages">
+            <!-- Messages will be injected here dynamically -->
+        </main>
+        
+        <!-- Typing Indicator element -->
+        <div id="typing-indicator" class="typing-indicator hidden">
+            <span>Someone is typing...</span>
+        </div>
+
+        <!-- Input Area and Footer -->
+        <footer class="app-footer">
+            <!-- Simple Emoji Picker (hidden by default) -->
+            <div id="emoji-picker" class="emoji-picker">
+                <span class="emoji-item">😀</span>
+                <span class="emoji-item">😂</span>
+                <span class="emoji-item">❤️</span>
+                <span class="emoji-item">🔥</span>
+                <span class="emoji-item">👍</span>
+                <span class="emoji-item">🎉</span>
+                <span class="emoji-item">😎</span>
+                <span class="emoji-item">🤔</span>
+                <span class="emoji-item">🙌</span>
+                <span class="emoji-item">✨</span>
+            </div>
+
+            <!-- Message Form -->
+            <form id="message-form" class="message-form">
+                <button type="button" id="emoji-btn" class="icon-btn" aria-label="Add Emoji">
+                    <i class="far fa-smile"></i>
+                </button>
+                <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
+                <button type="submit" id="send-btn" class="send-btn" disabled>
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </footer>
+    </div>
+    
+
+
+    <!-- Main Application Script (ES Module to support Firebase V9) -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
